@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEMPRO TULITONS 🏗️</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Code+Pro:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --biru:#003B8E;
+  --kuning:#F4B400;
+  --abu:#C8D0D8;
+  --putih:#f0f4f8;
+  --gelap:#0a0f1a;
+  --beton:#8fa0b0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:var(--gelap);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Source Code Pro',monospace;
+  overflow:hidden;
+  position:relative;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,59,142,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,59,142,0.12) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  z-index:0;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(0,59,142,0.06) 60px,rgba(0,59,142,0.06) 61px);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ====== AMPLOP ====== */
+#angpaoPage{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#020a18,#0a1a2e);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  gap:24px;
+}
+
+#angpaoPage .sub-text{
+  color:var(--abu);
+  font-family:'Source Code Pro',monospace;
+  font-size:13px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  opacity:0.7;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink{0%,100%{opacity:0.7;}50%{opacity:0.3;}}
+
+.amplop{
+  width:220px;height:390px;
+  background:linear-gradient(160deg,#003B8E,#001f5e);
+  border-radius:8px;
+  border:2px solid var(--kuning);
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 0 40px rgba(0,59,142,0.6),0 0 80px rgba(0,59,142,0.3);
+  overflow:hidden;
+  text-align:center;
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.amplop:hover{transform:scale(1.05);box-shadow:0 0 60px rgba(244,180,0,0.4);}
+.amplop-flap{
+  position:absolute;width:100%;height:55%;
+  background:linear-gradient(160deg,#001f5e,#003B8E);
+  top:0;transform-origin:top;
+  transition:1s cubic-bezier(0.4,0,0.2,1);
+  border-bottom:2px solid var(--kuning);
+  z-index:2;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;
+}
+.amplop-logo{width:90px;height:120px;position:absolute; top:40px;  left:50%; border-radius:50%;  transform:translateX(-50%);  z-index:3;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,255,255,0.2));}
+.amplop-title{color:var(--kuning);font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;margin-top:150px;z-index:3;}
+.amplop-click{position:absolute;bottom:18px;width:100%;color:rgba(255,255,255,0.7);font-size:12px;letter-spacing:2px;z-index:3;}
+.amplop-flap::after{content:'▼';color:var(--kuning);font-size:20px;}
+.amplop.open .amplop-flap{transform:rotateX(180deg);}
+
+/* ====== CARD ====== */
+.card{
+  position:relative;z-index:10;
+  background:linear-gradient(160deg,#0d1b2e,#091525);
+  border-radius:4px;
+  border:1px solid rgba(244,180,0,0.3);
+  box-shadow:0 0 0 1px rgba(0,59,142,0.5),0 20px 60px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,255,255,0.05);
+  max-width:440px;width:92%;min-height:540px;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--biru),var(--kuning),var(--biru));z-index:5;}
+.card::after{content:'';position:absolute;inset:8px;border:1px dashed rgba(0,59,142,0.3);pointer-events:none;z-index:1;}
+
+/* ====== PIN ====== */
+#pinPage{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:30px 20px;text-align:center;min-height:540px;gap:12px;
+}
+.pin-badge{background:rgba(0,59,142,0.3);border:1px solid var(--biru);border-radius:2px;padding:4px 14px;color:var(--kuning);font-size:10px;letter-spacing:4px;text-transform:uppercase;}
+.pin-title{color:var(--putih);font-family:'Oswald',sans-serif;font-size:22px;letter-spacing:2px;text-transform:uppercase;}
+.pin-sub{color:var(--beton);font-size:11px;letter-spacing:1px;}
+.pin-box{display:flex;gap:10px;margin:10px 0;}
+.pin-box input{
+  width:52px;height:64px;text-align:center;font-size:26px;
+  font-family:'Oswald',sans-serif;border-radius:4px;
+  border:2px solid rgba(0,59,142,0.6);background:#0a1525;color:var(--kuning);outline:none;transition:0.2s;caret-color:transparent;
+}
+.pin-box input:focus{border-color:var(--kuning);box-shadow:0 0 12px rgba(244,180,0,0.3);}
+.keyboard{display:flex;flex-direction:column;gap:4px;align-items:center;}
+.keyboard-row{display:flex;gap:4px;}
+.keyboard button{
+  width:62px;height:52px;border:1px solid rgba(0,59,142,0.5);border-radius:4px;
+  background:rgba(0,30,80,0.6);color:var(--putih);font-size:17px;
+  font-family:'Oswald',sans-serif;cursor:pointer;transition:0.15s;letter-spacing:1px;
+}
+.keyboard button:hover{background:rgba(0,59,142,0.8);border-color:var(--kuning);color:var(--kuning);}
+.keyboard button:active{transform:scale(0.95);}
+.btn-check{background:var(--kuning)!important;color:#000!important;font-weight:700;}
+.btn-check:hover{background:#d4a000!important;}
+#errorPin{color:#ff6b6b;font-size:12px;letter-spacing:2px;min-height:18px;}
+
+/* ====== SLIDE WRAPPER ====== */
+#sliderWrapper{position:relative;width:100%;flex:1;overflow:hidden;}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateX(40px);pointer-events:none;transition:0.4s cubic-bezier(0.4,0,0.2,1);}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto;}
+.slide.exit{opacity:0;transform:translateX(-40px);}
+.slide-content{flex:1;padding:20px 24px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;overflow:hidden;}
+.slide-badge{font-size:10px;letter-spacing:3px;color:var(--kuning);text-transform:uppercase;border-bottom:1px solid rgba(244,180,0,0.3);padding-bottom:6px;width:100%;}
+.slide-title{font-family:'Oswald',sans-serif;font-size:24px;color:var(--putih);letter-spacing:1px;line-height:1.2;}
+.slide-text{color:var(--abu);font-size:13px;line-height:1.8;font-family:'IM Fell English',serif;font-style:italic;max-width:320px;}
+.nav-btns{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,59,142,0.3);background:rgba(0,10,25,0.5);}
+.nav-btn{background:transparent;border:1px solid rgba(0,59,142,0.6);color:var(--abu);padding:8px 18px;border-radius:3px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2px;cursor:pointer;transition:0.2s;}
+.nav-btn:hover{border-color:var(--kuning);color:var(--kuning);}
+.nav-btn.primary{background:var(--biru);border-color:var(--biru);color:white;}
+.nav-btn.primary:hover{background:var(--kuning);border-color:var(--kuning);color:#000;}
+.slide-counter{font-size:11px;color:var(--beton);letter-spacing:2px;}
+
+/* ====== WELCOME ====== */
+#welcomePage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;min-height:540px;gap:20px;}
+.welcome-icon{font-size:60px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.welcome-title{font-family:'Oswald',sans-serif;font-size:32px;color:var(--kuning);letter-spacing:2px;text-shadow:0 0 20px rgba(244,180,0,0.4);line-height:1.2;}
+.welcome-name{font-family:'Oswald',sans-serif;font-size:20px;color:var(--putih);letter-spacing:4px;}
+.divider-blueprint{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--kuning),transparent);position:relative;}
+.divider-blueprint::after{content:'◆';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--kuning);font-size:12px;background:#0d1b2e;padding:0 8px;}
+.btn-lanjut{background:transparent;border:2px solid var(--kuning);color:var(--kuning);padding:12px 32px;font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:3px;cursor:pointer;transition:0.3s;text-transform:uppercase;border-radius:3px;}
+.btn-lanjut:hover{background:var(--kuning);color:#000;box-shadow:0 0 20px rgba(244,180,0,0.4);}
+
+/* ====== PHOTO CAROUSEL (Slide 1) ====== */
+.carousel-wrap{
+  position:relative;width:100%;height:190px;overflow:hidden;border-radius:4px;
+  border:1px solid rgba(244,180,0,0.25);
+}
+.carousel-track{
+  display:flex;height:100%;
+  transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.carousel-track img{
+  min-width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.95) contrast(1.1) saturate(1.1); /* Disesuaikan agar logo lebih terang */
+  flex-shrink:0;
+  background: white; /* Memberi dasar putih jika fotonya transparan/logo */
+}
+/* overlay caption */
+.carousel-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,0.8));
+  padding:12px 12px 6px;
+  color:rgba(255,255,255,0.9);font-size:11px;letter-spacing:1px;
+  font-family:'Source Code Pro',monospace;
+}
+/* dots */
+.carousel-dots{
+  position:absolute;bottom:6px;right:10px;
+  display:flex;gap:5px;
+}
+.carousel-dots span{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,0.3);
+  cursor:pointer;transition:0.2s;
+  display:block;
+}
+.carousel-dots span.active-dot{background:var(--kuning);}
+/* arrow buttons */
+.carousel-prev,.carousel-next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(0,0,0,0.45);border:1px solid rgba(244,180,0,0.4);
+  color:var(--kuning);font-size:16px;cursor:pointer;
+  padding:4px 8px;border-radius:3px;z-index:5;transition:0.2s;
+}
+.carousel-prev:hover,.carousel-next:hover{background:rgba(244,180,0,0.3);}
+.carousel-prev{left:6px;}
+.carousel-next{right:6px;}
+
+/* ====== VIDEO EMBED (Slide 4) ====== */
+.video-wrap{
+  position:relative;width:100%;
+  padding-bottom:56.25%; /* 16:9 */
+  border-radius:4px;overflow:hidden;
+  border:1px solid rgba(244,180,0,0.3);
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+.video-wrap iframe{
+  position:absolute;inset:0;width:100%;height:100%;
+  border:none;
+}
+
+/* ====== MISC ====== */
+.stamp{border:2px solid var(--kuning);border-radius:4px;padding:8px 20px;color:var(--kuning);font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;opacity:0.8;display:inline-block;transform:rotate(-3deg);text-transform:uppercase;}
+.pnp-logo-wrap{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:16px;margin-bottom:10px;}
+.pnp-logo-circle{width:80px;height:80px;border-radius:50%;border:2px solid var(--kuning);background:white;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 20px rgba(244,180,0,0.3);}
+.pnp-logo-circle img{width:65px;height:65px;object-fit:contain;}
+.stat-row{display:flex;gap:16px;justify-content:center;}
+.stat-box{background:rgba(0,59,142,0.2);border:1px solid rgba(0,59,142,0.5);border-radius:4px;padding:8px 16px;text-align:center;}
+.stat-num{font-family:'Oswald',sans-serif;font-size:22px;color:var(--kuning);}
+.stat-label{font-size:10px;color:var(--beton);letter-spacing:1px;}
+.qr-box{width:150px;height:150px;background:white;border-radius:4px;border:3px solid var(--kuning);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(244,180,0,0.3);overflow:hidden;}
+.qr-box img{width:100%;height:100%;object-fit:contain;}
+</style>
+</head>
+<body>
+
+<!-- AMPLOP -->
+<div id="angpaoPage">
+  <div class="amplop" onclick="openAmplop()" id="amplop">
+    <div class="amplop-flap"></div>
+    <!-- LOGO ITS DI SINI -->
+    <img class="amplop-logo" src="padang.png" alt="Logo ITS">
+    <div class="amplop-title">SEMPROTULITONS</div>
+    <div class="amplop-click">[ klik untuk buka ]</div>
+  </div>
+  <div class="sub-text">⚙ politeknik negeri padang ⚙</div>
+</div>
+
+<!-- CARD -->
+<div class="card" id="kartu">
+  <div id="pinPage">
+    <div class="pin-header" style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+      <div class="pin-badge">// AKSES TERBATAS //</div>
+      <div class="pin-title">Masukkan Kode Akses</div>
+      <div class="pin-sub">[ SISTEM KEAMANAN SIPIL ITS]</div>
+    </div>
+    <div class="pin-box">
+      <input readonly maxlength="1" type="password">
+      <input readonly maxlength="1" type="password">
+      <input readonly maxlength="1" type="password">
+      <input readonly maxlength="1" type="password">
+    </div>
+    <div class="keyboard">
+      <div class="keyboard-row">
+        <button onclick="pressNum(1)">1</button>
+        <button onclick="pressNum(2)">2</button>
+        <button onclick="pressNum(3)">3</button>
+      </div>
+      <div class="keyboard-row">
+        <button onclick="pressNum(4)">4</button>
+        <button onclick="pressNum(5)">5</button>
+        <button onclick="pressNum(6)">6</button>
+      </div>
+      <div class="keyboard-row">
+        <button onclick="pressNum(7)">7</button>
+        <button onclick="pressNum(8)">8</button>
+        <button onclick="pressNum(9)">9</button>
+      </div>
+      <div class="keyboard-row">
+        <button onclick="deleteNum()">⌫</button>
+        <button onclick="pressNum(0)">0</button>
+        <button class="btn-check" onclick="checkPin()">✔</button>
+      </div>
+    </div>
+    <p id="errorPin"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+
+<script>
+/* ============================================================
+   🔧 KONFIGURASI — ganti di sini aja
+   ============================================================ */
+
+// ── Foto-foto Carousel (Slide 1) ──────────────────────────
+// Berisi foto/logo ITS dan PNP
+const FOTO_MAGANG = [
+  {
+    url: "1.jpeg",
+    
+  },
+  {
+    url: "5.png",
+    
+  },
+  {
+    url: "3.jpeg",
+    
+  },
+  {
+    url: "4.png",
+
+  }
+];
+
+// ── Video untuk Slide 4 ──────────────────────────────────────
+const YOUTUBE_VIDEO_ID = "dQw4w9WgXcQ"; 
+const VIDEO_SOURCE = "youtube"; 
+const GDRIVE_VIDEO_ID = ""; 
+
+/* ============================================================ */
+
+const CORRECT_PIN = "3004"; // Pin Default
+let carouselIndex = 0;
+let carouselTimer = null;
+
+/* ── AMPLOP ── */
+function openAmplop(){
+  const a = document.getElementById("amplop");
+  a.classList.add("open");
+  setTimeout(()=>{ document.getElementById("angpaoPage").style.display="none"; }, 1000);
+}
+
+/* ── PIN ── */
+function pressNum(n){
+  for(let inp of document.querySelectorAll(".pin-box input")){
+    if(inp.value===""){ inp.value=n; break; }
+  }
+}
+function deleteNum(){
+  let inputs=[...document.querySelectorAll(".pin-box input")];
+  for(let j=inputs.length-1;j>=0;j--){
+    if(inputs[j].value!==""){ inputs[j].value=""; break; }
+  }
+}
+function checkPin(){
+  let p=[...document.querySelectorAll(".pin-box input")].map(x=>x.value).join("");
+  if(p===CORRECT_PIN){ launchConfetti(); showWelcome(); }
+  else{
+    const err=document.getElementById("errorPin");
+    err.innerText="// AKSES DITOLAK — KODE SALAH //";
+    setTimeout(()=>{err.innerText="";},2000);
+    document.querySelectorAll(".pin-box input").forEach(x=>x.value="");
+  }
+}
+function launchConfetti(){
+  confetti({particleCount:150,spread:80,colors:["#003B8E","#F4B400","#ffffff"],origin:{y:0.6}});
+}
+
+/* ── WELCOME ── */
+function showWelcome(){
+  document.getElementById("kartu").innerHTML=`
+  <div id="welcomePage">
+    <div class="welcome-icon">🎓</div>
+    <div class="stamp">Approved ✓</div>
+    <div class="divider-blueprint"></div>
+    <div class="welcome-title">SELAMAT ATAS SEMINAR PROPOSAL <br> </div>
+    <div class="welcome-name">— UNI PADANG  —</div>
+    <div class="slide-text">.<br>Selamat memasuki Seminar Hasil (SEMHAS) 🏗️</div>
+    <button class="btn-lanjut" onclick="startSlider()">BUKA BERKAS ➜</button>
+  </div>`;
+}
+
+/* ── SLIDES ── */
+let current=0;
+
+const slides=[
+  {
+    badge:" SEMPRO-TULATIONS 🎓✨",
+    title:"Politeknik_Negeri_Padang",
+    text:"Selamat atas selesainya seminar proposal Semoga hasil yang diperoleh menjadi langkah awal yang baik ke tahap berikutnya.Sukses selalu dalam menyelesaikan proses hingga akhir",
+    type:"pnp"
+    
+  },
+  {
+    badge:" MOMEN ",
+    title:"Jejak Perjuangan",
+    text:"Setiap langkah di kampus dan proyek menyimpan cerita perjuangan yang akan jadi pondasi kuat masa depanmu.",
+    type:"carousel"
+  },
+  {
+    badge:" ",
+    title:"DOA & HARAPAN",
+    text:"Semoga setiap ilmu yang telah diperjuangkan dapat menjadi langkah awal menuju kesuksesan yang lebih besar. Diberikan kelancaran dalam setiap proses ke depan, kemudahan dalam menyelesaikan revisi, serta hasil terbaik hingga akhir. Semoga segala usaha yang dilakukan membawa keberkahan dan mampu memberikan manfaat bagi banyak orang.",
+    type:"img"
+  },
+  {
+    badge:"HIBURAN KECIL ",
+    title:"BALAP CABEAN ",
+    type:"video"
+  },
+  {
+    badge:"PENUTUP",
+    title:"",
+    text:"Scan ini buat saldo DANA . Semoga selalu ada dana untuk traktir tim lapangan",
+    type:"qr"
+  }
+];
+
+function startSlider(){
+  current=0;
+  let html=`<div id="sliderWrapper">`;
+  slides.forEach((s,i)=>{ html+=buildSlide(s,i); });
+  html+=`</div>`;
+  document.getElementById("kartu").innerHTML=html;
+  document.querySelectorAll(".slide")[0].classList.add("active");
+  initCarousel();
+}
+
+function buildSlide(s,i){
+  let inner=`<div class="slide-badge">${s.badge}</div><div class="slide-title">${s.title}</div>`;
+
+  if(s.type==="carousel"){
+    const imgs=FOTO_MAGANG.map(f=>`<img src="${f.url}" alt="${f.caption}" loading="lazy"/>`).join("");
+    const dots=FOTO_MAGANG.map((_,di)=>`<span onclick="goCarousel(${di})" ${di===0?'class="active-dot"':''}></span>`).join("");
+    inner+=`
+    <div class="carousel-wrap" id="carousel">
+      <div class="carousel-track" id="carTrack">${imgs}</div>
+      <button class="carousel-prev" onclick="stepCarousel(-1)">◀</button>
+      <button class="carousel-next" onclick="stepCarousel(1)">▶</button>
+      <div class="carousel-caption" id="carCaption">${FOTO_MAGANG[0].caption}</div>
+      <div class="carousel-dots" id="carDots">${dots}</div>
+    </div>`;
+    if(s.text) inner+=`<div class="slide-text">${s.text}</div>`;
+  }
+
+  else if(s.type==="pnp"){
+    // Render 2 logo: PNP & ITS
+    inner+=`
+    <div class="pnp-logo-wrap">
+      <div class="pnp-logo-circle" title="Politeknik Negeri Padang">
+        <img src="padang.png" alt="Logo PNP"/>
+      </div>
+      <div style="font-size:24px;color:var(--kuning);">+</div>
+      <div class="pnp-logo-circle" title="Institut Teknologi Sepuluh Nopember">
+        <img src="AIR.png" alt="Logo ITS"/>
+      </div>
+    </div>
+    <div style="color:var(--kuning);font-family:Oswald;font-size:14px;letter-spacing:2px;margin-bottom:4px;">VINIA ADISTY</div>
+    <div style="color:var(--beton);font-size:10px;letter-spacing:1px;margin-bottom:12px;">CIVIL ENGINEERING (HYDRAULIC / WATER RESOURCES)</div>
+    <div class="slide-text">${s.text}</div>`;
+  }
+
+  else if(s.type==="img"){
+    inner+=`<img style="width:100%;max-height:150px;object-fit:cover;border-radius:4px;border:1px solid rgba(244,180,0,0.2);filter:brightness(0.85) contrast(1.1);" src="${s.img}" alt=""/>`;
+    if(s.text) inner+=`<div class="slide-text">${s.text}</div>`;
+  }
+
+  else if(s.type==="video"){
+    const src = "UNI.mp4"
+     
+    inner+=`
+    <div class="video-wrap">
+      <iframe src="${src}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <div class="stat-row" style="margin-top:8px;">
+      
+    </div>`;
+  }
+
+  else if(s.type==="qr"){
+    inner+=`
+    <div class="qr-box">
+      <img src="dana.jpeg">
+    </div>
+    <div class="slide-text">Scan & traktir tim proyek 🏗️💸</div>`;
+  }
+
+  let navL = i>0 ? `<button class="nav-btn" onclick="prevSlide()">◀ PREV</button>` : `<span></span>`;
+  let navR = i<slides.length-1
+    ? `<button class="nav-btn primary" onclick="nextSlide()">NEXT ▶</button>`
+    : `<button class="nav-btn primary" onclick="finishCard()">SELESAI ✓</button>`;
+
+  return `<div class="slide"><div class="slide-content">${inner}</div>
+    <div class="nav-btns">${navL}<span class="slide-counter">${i+1} / ${slides.length}</span>${navR}</div></div>`;
+}
+
+/* ── CAROUSEL LOGIC ── */
+function initCarousel(){
+  carouselIndex=0;
+  clearInterval(carouselTimer);
+  carouselTimer=setInterval(()=>stepCarousel(1),3500);
+}
+
+function stepCarousel(dir){
+  const total=FOTO_MAGANG.length;
+  carouselIndex=(carouselIndex+dir+total)%total;
+  updateCarousel();
+}
+
+function goCarousel(idx){
+  carouselIndex=idx;
+  clearInterval(carouselTimer);
+  carouselTimer=setInterval(()=>stepCarousel(1),3500);
+  updateCarousel();
+}
+
+function updateCarousel(){
+  const track=document.getElementById("carTrack");
+  const caption=document.getElementById("carCaption");
+  const dots=document.querySelectorAll("#carDots span");
+  if(!track) return;
+  track.style.transform=`translateX(-${carouselIndex*100}%)`;
+  if(caption) caption.textContent=FOTO_MAGANG[carouselIndex].caption;
+  dots.forEach((d,i)=>d.className=i===carouselIndex?"active-dot":"");
+}
+
+/* ── NAV ── */
+function nextSlide(){
+  let s=document.querySelectorAll(".slide");
+  s[current].classList.remove("active");
+  s[current].classList.add("exit");
+  current++;
+  if(current>=s.length) current=s.length-1;
+  setTimeout(()=>{
+    s.forEach(x=>x.classList.remove("exit"));
+    s[current].classList.add("active");
+    if(current===0) initCarousel();
+  },10);
+  if(current===slides.length-1){
+    confetti({particleCount:200,spread:120,colors:["#003B8E","#F4B400","#ffffff"]});
+  }
+}
+
+function prevSlide(){
+  let s=document.querySelectorAll(".slide");
+  s[current].classList.remove("active");
+  current--;
+  if(current<0) current=0;
+  s[current].classList.add("active");
+  if(current===0) initCarousel();
+}
+
+function finishCard(){
+  confetti({particleCount:300,spread:160,colors:["#F4B400","#003B8E","#ffffff","#ff6b6b"]});
+  setTimeout(()=>location.reload(),3000);
+}
+</script>
+</body>
+</html>
